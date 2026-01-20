@@ -1,4 +1,4 @@
-import { Transform } from 'class-transformer';
+import { Transform, TransformFnParams } from 'class-transformer';
 import { IsArray, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreateSuperheroDto {
@@ -20,7 +20,7 @@ export class CreateSuperheroDto {
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
-  @Transform(({ value }) => {
+  @Transform(({ value }: TransformFnParams): string[] => {
     if (typeof value === 'string') return value.split(',').map((v) => v.trim());
     return value;
   })
