@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { SuperheroController } from './superhero.controller';
 import { SuperheroService } from './superhero.service';
-import { FileService } from 'src/file/file.service';
+import { FileService } from '../file/file.service';
 import { CreateSuperheroDto } from './dto/create-superhero.dto';
 import { UpdateSuperheroDto } from './dto/update-superhero.dto';
 import { Superhero } from './entities/superhero.entity';

@@ -4,7 +4,7 @@ import { SuperheroService } from './superhero.service';
 import { Superhero } from './entities/superhero.entity';
 import { Superpower } from './entities/superpowers.entity';
 import { SuperheroImage } from './entities/superhero_images.entity';
-import { FileService } from 'src/file/file.service';
+import { FileService } from '../file/file.service';
 import { Repository } from 'typeorm';
 import { NotFoundException } from '@nestjs/common';
 import { CreateSuperheroDto } from './dto/create-superhero.dto';

@@ -12,7 +12,7 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { SuperheroService } from './superhero.service';
-import { FileService } from 'src/file/file.service';
+import { FileService } from '../file/file.service';
 import { CreateSuperheroDto } from './dto/create-superhero.dto';
 import { UpdateSuperheroDto } from './dto/update-superhero.dto';
 import { FilesInterceptor } from '@nestjs/platform-express';
