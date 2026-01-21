@@ -113,7 +113,6 @@ export class SuperheroController {
     )
     images: Express.Multer.File[],
   ) {
-    console.log('Update DTO:', updateSuperheroDto.removeImages);
     await this.superheroService.update(+id, updateSuperheroDto, images);
     return { message: 'Superhero updated successfully' };
   }

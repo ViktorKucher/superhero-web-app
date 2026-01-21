@@ -11,5 +11,5 @@ export class UpdateSuperheroDto extends PartialType(CreateSuperheroDto) {
     if (typeof value === 'string') return value.split(',').map((v) => v.trim());
     return value;
   })
-  removeImages: string[];
+  removeImages?: string[];
 }
