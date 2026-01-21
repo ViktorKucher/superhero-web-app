@@ -7,7 +7,7 @@ import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix('api', { exclude: ['public/(.*)'] });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -15,7 +15,7 @@ async function bootstrap() {
     }),
   );
   app.enableCors();
-  app.useStaticAssets(join(__dirname, '..', 'uploads'), { prefix: 'public' });
+  app.useStaticAssets(join(__dirname, '..', 'uploads'), { prefix: '/public/' });
   const config = new DocumentBuilder()
     .setTitle('Superhero API')
     .setDescription('The Superhero API description')
@@ -24,7 +24,7 @@ async function bootstrap() {
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('test', app, documentFactory);
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 4000);
 }
 
 bootstrap();

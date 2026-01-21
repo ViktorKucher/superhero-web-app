@@ -18,6 +18,15 @@ export class FileService {
   }
 
   delete(filePath: string) {
-    fs.unlinkSync(filePath);
+    const fullPath = path.join(
+      __dirname,
+      '..',
+      '..',
+      'uploads',
+      filePath.replace('/public', ''),
+    );
+    if (fs.existsSync(fullPath)) {
+      fs.unlinkSync(fullPath);
+    }
   }
 }

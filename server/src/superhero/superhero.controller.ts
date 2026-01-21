@@ -64,7 +64,7 @@ export class SuperheroController {
     return { message: 'Superhero created successfully' };
   }
 
-  @Get()
+  @Get('all')
   findAll() {
     return this.superheroService.findAll();
   }
@@ -106,10 +106,14 @@ export class SuperheroController {
     @UploadedFiles(
       new ParseFilePipeBuilder()
         .addFileTypeValidator({ fileType: 'image/*' })
-        .build({ errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY }),
+        .build({
+          errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY,
+          fileIsRequired: false,
+        }),
     )
     images: Express.Multer.File[],
   ) {
+    console.log('Update DTO:', updateSuperheroDto.removeImages);
     await this.superheroService.update(+id, updateSuperheroDto, images);
     return { message: 'Superhero updated successfully' };
   }

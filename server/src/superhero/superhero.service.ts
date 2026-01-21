@@ -66,12 +66,23 @@ export class SuperheroService {
       throw new NotFoundException(`Superhero with ID ${id} not found`);
     }
 
-    const { superpowers, ...userData } = updateSuperheroDto;
+    const { superpowers, removeImages, ...userData } = updateSuperheroDto;
     Object.assign(superhero, userData);
     if (superpowers) {
       superhero.superpowers = superpowers.map((powerName) =>
         this.superpowerRepository.create({ powerName }),
       );
+    }
+    if (removeImages?.length) {
+      removeImages.forEach((imageId) => {
+        const image = superhero.images.find((img) => img.id === +imageId);
+        if (image) {
+          this.fileService.delete(image.imageUrl);
+          superhero.images = superhero.images.filter(
+            (img) => img.id !== +imageId,
+          );
+        }
+      });
     }
     if (images && images.length > 0) {
       const imageUrls = this.fileService.upload(images);
