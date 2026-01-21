@@ -1,41 +1,26 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   deleteSuperhero,
   deleteSuperheroImage,
-  getSuperheroById,
 } from "../api/superhero";
 import { Button } from "./ui/Buttons";
 import { getFullImageUrl } from "../utils/url";
 import { Superhero } from "../types/superhero";
+import { useAppSelector } from "../hooks/redux";
 
 
 
 export const SuperheroDetail = () => {
+  const { superheroes } = useAppSelector((state) => state.superheroReducer);
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [hero, setHero] = useState<Superhero | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [hero, setHero] = useState<Superhero | null>(superheroes.find(h => h.id === Number(id)) || null);
 
   const handleDelete = async (id: number) => {
     await deleteSuperhero(id);
     navigate("/");
   };
-  useEffect(() => {
-    if (!id) return;
-
-    const loadHero = async () => {
-      const data = await getSuperheroById(Number(id));
-      setHero(data);
-      setLoading(false);
-    };
-
-    loadHero();
-  }, [id]);
-
-  if (loading) {
-    return <p className="text-center mt-10">Loading...</p>;
-  }
 
   if (!hero) {
     return <p className="text-center mt-10 text-red-500">Hero not found</p>;

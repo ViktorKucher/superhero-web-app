@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
-import { Superhero } from "../types/superhero";
-import { fetchSuperheroes } from "../api/superhero";
 import { SuperheroListItem } from "./SuperheroListItem";
 import { Pagination } from "./Pagination";
 import { Link } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "../hooks/redux";
+import { getSuperheroes } from "../store/reducers/ActionCreators";
 
 const ITEMS_PER_PAGE = 5;
 
 export const SuperheroList = () => {
-  const [superheroes, setSuperheroes] = useState<Superhero[]>([]);
+  const dispatch = useAppDispatch();
+  const { superheroes, isLoading, error } = useAppSelector((state) => state.superheroReducer);
   const [currentPage, setCurrentPage] = useState(1);
 
   const totalPages = Math.ceil(superheroes.length / ITEMS_PER_PAGE);
@@ -22,15 +23,16 @@ export const SuperheroList = () => {
 
 
   useEffect(() => {
-    const getSuperheroes = async () => {
-      const data = await fetchSuperheroes();
-      setSuperheroes(data);
-    };
-    getSuperheroes();
-  }, []);
+    dispatch(getSuperheroes());
+  }, [dispatch]);
 
-  
+  if (isLoading) {
+    return <div className="text-center py-10">Loading superheroes...</div>;
+  }
 
+  if (error) {
+    return <div className="text-center py-10 text-red-500">Error: {error}</div>;
+  }
   return (
     <div className="mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-8">
