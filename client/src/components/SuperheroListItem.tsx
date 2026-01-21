@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Superhero } from "../types/superhero";
-import { getFullImageUrl } from "../uils/url";
+import { getFullImageUrl } from "../utils/url";
 
 export const SuperheroListItem = ({ superhero }: { superhero: Superhero }) => {
   const navigate = useNavigate();

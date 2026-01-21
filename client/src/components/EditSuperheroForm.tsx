@@ -5,7 +5,7 @@ import { Button } from "./ui/Buttons";
 import { Input, Textarea } from "./ui/Inputs";
 import { getSuperheroById, updateSuperhero } from "../api/superhero";
 import { EditFormValues, Image } from "../types/superhero";
-import { getFullImageUrl } from "../uils/url";
+import { getFullImageUrl } from "../utils/url";
 
 export const EditSuperheroForm = () => {
   const { id } = useParams<{ id: string }>();

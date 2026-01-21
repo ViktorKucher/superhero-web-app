@@ -6,7 +6,7 @@ import {
   getSuperheroById,
 } from "../api/superhero";
 import { Button } from "./ui/Buttons";
-import { getFullImageUrl } from "../uils/url";
+import { getFullImageUrl } from "../utils/url";
 import { Superhero } from "../types/superhero";
 
 
